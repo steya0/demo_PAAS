@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Cloud Pro</title>
+    <style>
+        /* Styles CSS intégrés */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background: #fff;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        input {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 200px;
+        }
+        button {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #greetMsg {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #333;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hello Cloud Pro</h1>
+        <p>Déployé sur Vercel pour la démo PaaS !</p>
+
+        <input type="text" id="nameInput" placeholder="Ton prénom">
+        <button onclick="sayHello()">Dis bonjour</button>
+
+        <p id="greetMsg"></p>
+
+        <p id="time"></p>
+    </div>
+
+    <script>
+        // Fonction pour afficher le message
+        function sayHello() {
+            const name = document.getElementById('nameInput').value;
+            const msg = name ? `Bonjour, ${name} ! Bienvenue sur le cloud !` : "Bonjour ! Entrez votre prénom.";
+            document.getElementById('greetMsg').innerText = msg;
+        }
+
+        // Affichage de l'heure actuelle
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            document.getElementById('time').innerText = `Heure actuelle : ${timeString}`;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>
